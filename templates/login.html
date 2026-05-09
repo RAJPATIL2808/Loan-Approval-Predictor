@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="circles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Login Box -->
+
+    <div class="login-container">
+
+        <div class="left-side">
+
+            <h1>🚀 Welcome Raj</h1>
+
+            <p>
+                AI Based Loan Approval System
+            </p>
+
+            <div class="glow-line"></div>
+
+        </div>
+
+        <div class="right-side">
+
+            <h2>Login Account</h2>
+
+            <!-- FORM -->
+
+            <form action="/login" method="POST">
+
+                <div class="input-box">
+                    <input type="text"
+                           name="username"
+                           placeholder="Enter Username"
+                           required>
+                </div>
+
+                <div class="input-box">
+                    <input type="password"
+                           name="password"
+                           placeholder="Enter Password"
+                           required>
+                </div>
+
+                <button type="submit">
+                    Login Now 🔥
+                </button>
+
+            </form>
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

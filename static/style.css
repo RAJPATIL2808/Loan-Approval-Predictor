@@ -1,0 +1,228 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #0f172a;
+    position: relative;
+}
+
+
+/* ================= Animated Background ================= */
+
+.bg-animation span {
+    position: absolute;
+    display: block;
+    width: 20px;
+    height: 20px;
+    background: rgba(0, 255, 255, 0.2);
+    animation: animate 15s linear infinite;
+    bottom: -150px;
+    border-radius: 50%;
+    box-shadow: 0 0 20px cyan;
+}
+
+.bg-animation span:nth-child(1) {
+    left: 10%;
+    width: 80px;
+    height: 80px;
+    animation-duration: 12s;
+}
+
+.bg-animation span:nth-child(2) {
+    left: 30%;
+    width: 50px;
+    height: 50px;
+    animation-duration: 18s;
+}
+
+.bg-animation span:nth-child(3) {
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    animation-duration: 20s;
+}
+
+.bg-animation span:nth-child(4) {
+    left: 70%;
+    width: 60px;
+    height: 60px;
+    animation-duration: 14s;
+}
+
+.bg-animation span:nth-child(5) {
+    left: 90%;
+    width: 90px;
+    height: 90px;
+    animation-duration: 22s;
+}
+
+@keyframes animate {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-1200px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+
+/* ================= Glass Container ================= */
+
+.container {
+    width: 750px;
+    padding: 40px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    animation: float 4s ease-in-out infinite;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+
+/* ================= Dashboard Button ================= */
+
+.top-buttons {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.top-buttons a {
+    text-decoration: none;
+    width: 100%;
+}
+
+.dashboard-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(90deg, #ff00ff, #00ffff);
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.dashboard-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px #00ffff;
+}
+
+
+/* ================= Form ================= */
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+input {
+    width: 48%;
+    padding: 16px;
+    border: none;
+    outline: none;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #e2e8f0;
+}
+
+input:focus {
+    transform: scale(1.03);
+    border: 1px solid cyan;
+    box-shadow: 0 0 15px cyan;
+}
+
+
+/* ================= Predict Button ================= */
+
+button {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(90deg, #00f5ff, #00ff95);
+    color: black;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.4s;
+    margin-top: 10px;
+}
+
+button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px cyan;
+}
+
+
+/* ================= Result ================= */
+
+.result {
+    margin-top: 30px;
+    text-align: center;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px cyan;
+    }
+    to {
+        text-shadow: 0 0 25px #00ff95;
+    }
+}
+
+
+/* ================= Floating Animation ================= */
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📊 Loan Prediction Dashboard</h1>
+
+        <!-- Cards -->
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>{{ total }}</h2>
+                <p>Total Predictions</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ approved }}</h2>
+                <p>Approved Loans</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ rejected }}</h2>
+                <p>Rejected Loans</p>
+            </div>
+
+        </div>
+
+        <!-- Table -->
+
+        <div class="table-container">
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Result</th>
+                </tr>
+
+                {% for row in data %}
+
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

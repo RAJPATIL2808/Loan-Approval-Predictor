@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Predictor</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="bg-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Main Container -->
+
+    <div class="container">
+
+        <h1>💰 Loan Approval Predictor</h1>
+
+        <p class="subtitle">
+            Smart AI Based Loan Prediction System
+        </p>
+
+        <!-- Dashboard Button -->
+
+        <div class="top-buttons">
+
+            <a href="/dashboard">
+
+                <button class="dashboard-btn">
+                    📊 Open Dashboard
+                </button>
+
+            </a>
+
+        </div>
+
+        <!-- Form -->
+
+        <form action="/predict" method="POST">
+
+            <input type="text"
+                   name="name"
+                   placeholder="👤 Enter Name"
+                   required>
+
+            <input type="number"
+                   name="age"
+                   placeholder="🎂 Age"
+                   required>
+
+            <input type="number"
+                   name="income"
+                   placeholder="💵 Annual Income"
+                   required>
+
+            <input type="number"
+                   name="score"
+                   placeholder="📊 Spending Score"
+                   required>
+
+            <input type="number"
+                   name="credit"
+                   placeholder="💳 Credit Score"
+                   required>
+
+            <input type="number"
+                   name="loan"
+                   placeholder="🏦 Loan Amount"
+                   required>
+
+            <button type="submit">
+                Predict Loan 🚀
+            </button>
+
+        </form>
+
+        <!-- Prediction Result -->
+
+        {% if prediction %}
+
+        <div class="result">
+            {{ prediction }}
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
